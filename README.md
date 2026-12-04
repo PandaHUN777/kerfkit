@@ -131,9 +131,23 @@ only and makes no network calls.
 /plugin install kerfkit@junixlabs
 ```
 
+Then `/kerfkit:check my-box.svg 3 0.15` checks a file (thickness 3 mm, kerf 0.15 mm), and `/kerfkit:fix my-box.svg`
+writes a repaired copy next to it. `/kerfkit:feedback` drafts a GitHub issue.
+
 The plugin also lists an optional second server, `fit`: the remote [MocMakes Fit](https://fit.thejunix.com/?via=github)
 MCP server (sign-in with OAuth via `/mcp`), with the `/kerfkit:fit-projects` and `/kerfkit:fit-build` commands for
 your own Fit projects. It is only contacted if you authenticate it; kerfkit's own tools stay local and need no account.
+
+**Claude Desktop, one click:** download `kerfkit-mcp-<version>.mcpb` from the
+[latest release](https://github.com/junixlabs/kerfkit/releases/latest) and open it (needs a host that supports MCP
+bundles; it installs the Python dependencies with uv). kerfkit is also listed in the
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.junixlabs/kerfkit) as
+`io.github.junixlabs/kerfkit`.
+
+**Try it on Glama:** [glama.ai/mcp/servers/junixlabs/kerfkit](https://glama.ai/mcp/servers/junixlabs/kerfkit) lists
+the tools and the server's quality score, and lets you test it in the MCP Inspector before you install anything.
+
+[![kerfkit MCP server on Glama](https://glama.ai/mcp/servers/junixlabs/kerfkit/badge)](https://glama.ai/mcp/servers/junixlabs/kerfkit)
 
 **Claude Code, MCP only:**
 

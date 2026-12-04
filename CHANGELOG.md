@@ -2,6 +2,18 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
+## 0.1.3 - 2026-12-04
+
+- Plugin: `/kerfkit:check <file>` checks an SVG or DXF before cutting; `/kerfkit:fix <file>` writes a repaired copy
+  next to it (your original is kept) and says what changed and what is left.
+- Plugin evals in `evals/` for `claude plugin eval` (check, fix, slot width, and an unrelated prompt the plugin must
+  leave alone).
+- MCP bundle: `kerfkit-mcp-0.1.3.mcpb` on the release page (one-click install in Claude Desktop and other MCPB hosts;
+  the host installs the Python dependencies with uv). Listed in the Official MCP Registry as
+  `io.github.junixlabs/kerfkit`.
+- Package version aligned with the plugin (the Python package said 0.1.0 until now); the plugin's MCP server is
+  pinned to this tag.
+
 ## 0.1.2
 
 - Plugin: `/kerfkit:feedback` (prefilled GitHub issue link for kerfkit; nothing is sent automatically) and `/kerfkit:fit-feedback` (MocMakes Fit feedback through the `fit` server's `send_feedback`, sent only after you confirm). The fit-projects skill now covers feedback.
