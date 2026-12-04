@@ -1,0 +1,27 @@
+name: Bug report
+description: kerfkit got a file wrong (false fail, missed problem, bad fix) or crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what kerfkit said, and what you expected.
+      placeholder: "kerfkit check box.svg --thickness 3 --kerf 0.15 says slot-width fail, but the slots are 2.85 mm"
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Sample file
+      description: Attach the SVG/DXF (zip it if GitHub refuses the extension). Remove anything private first.
+  - type: input
+    id: version
+    attributes:
+      label: kerfkit version and Python version
+      placeholder: "kerfkit 0.1.0, Python 3.12, Windows 11"
+  - type: input
+    id: app
+    attributes:
+      label: Laser app and machine (if relevant)
+      placeholder: "LightBurn 1.7, 10 W diode"

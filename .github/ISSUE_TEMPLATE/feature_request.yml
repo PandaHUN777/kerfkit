@@ -1,0 +1,15 @@
+name: Feature request
+description: A check, fix or generator you would use
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes wrong at the laser today, and how you work around it.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What kerfkit could do

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="60mm" viewBox="0 0 100 60">
+<!-- fixed with kerfkit -->
+<g id="engrave" fill="#000000" stroke="none">
+<path d="M50,8L52.4,13.5L58,14L53.6,17.6L55,23L50,20L45,23L46.4,17.6L42,14L47.6,13.5L50,8Z"/>
+</g>
+<g id="cut" fill="none" stroke="#ff0000" stroke-width="0.01">
+<path d="M0,0L100,0L100,60L0,60L0,0Z"/>
+<path d="M18.5,15L21.5,15L21.5,35L18.5,35L18.5,15Z"/>
+<path d="M78.5,15L81.5,15L81.5,35L78.5,35L78.5,15Z"/>
+<path d="M54,45A4,4 90 1 1 50,41A4,4 90 0 1 53.9,44.9Z"/>
+<path d="M30,40L42,40L42,50L30,50L30,40Z"/>
+</g>
+</svg>

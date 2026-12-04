@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: CLI smoke test
+        run: |
+          kerfkit check examples/box-side-3mm.svg --thickness 3 --kerf 0
+          kerfkit fix examples/messy-panel.svg -o /tmp/fixed.svg
+          kerfkit check /tmp/fixed.svg
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | kerfkit-mcp | grep -q check_laser_file
