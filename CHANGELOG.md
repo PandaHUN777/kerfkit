@@ -2,6 +2,10 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
+## 0.1.1
+
+- Plugin: optional MocMakes Fit server (`fit`, remote, OAuth) in `.mcp.json`, the `fit-projects` skill and the `/kerfkit:fit-projects` and `/kerfkit:fit-build` commands. kerfkit's local tools are unchanged and need no account.
+
 ## [0.1.0] - 2026-12-04
 
 First public release.
