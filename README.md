@@ -131,6 +131,10 @@ only and makes no network calls.
 /plugin install kerfkit@junixlabs
 ```
 
+The plugin also lists an optional second server, `fit`: the remote [MocMakes Fit](https://fit.thejunix.com/?via=github)
+MCP server (sign-in with OAuth via `/mcp`), with the `/kerfkit:fit-projects` and `/kerfkit:fit-build` commands for
+your own Fit projects. It is only contacted if you authenticate it; kerfkit's own tools stay local and need no account.
+
 **Claude Code, MCP only:**
 
 ```bash
