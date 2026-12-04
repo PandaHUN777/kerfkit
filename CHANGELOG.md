@@ -2,6 +2,10 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
+## 0.1.2
+
+- Plugin: `/kerfkit:feedback` (prefilled GitHub issue link for kerfkit; nothing is sent automatically) and `/kerfkit:fit-feedback` (MocMakes Fit feedback through the `fit` server's `send_feedback`, sent only after you confirm). The fit-projects skill now covers feedback.
+
 ## 0.1.1
 
 - Plugin: optional MocMakes Fit server (`fit`, remote, OAuth) in `.mcp.json`, the `fit-projects` skill and the `/kerfkit:fit-projects` and `/kerfkit:fit-build` commands. kerfkit's local tools are unchanged and need no account.
