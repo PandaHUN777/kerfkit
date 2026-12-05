@@ -4,6 +4,11 @@ All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
 ## Unreleased
 
+- New skill `fit-design`: design laser-cut parts yourself with the MocMakes Fit toolkit tools (`create_project`,
+  `generate_box`, `add_part`, `add_joint`, `check_project`, `export_project`), with tested recipes (box, divider,
+  facade on a base, round tower skeleton, layered papercut). Fit cuts the joints for your sheet and kerf; nothing on
+  its side rewrites your design.
+- `fit-projects` skill: reading projects; Jig's landmark tools are now a side path used only when asked.
 - Documentation moved to [fit.thejunix.com/kerfkit](https://fit.thejunix.com/kerfkit); the GitHub Pages site now
   forwards there. The code, releases and issues stay in this repository.
 - README starts with a pointer to the free browser checker for people who do not use a terminal.

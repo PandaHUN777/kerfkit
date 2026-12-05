@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = sorted((ROOT / "skills").rglob("SKILL.md")) + sorted((ROOT / "commands").glob("*.md"))
 # tools of the remote MocMakes Fit server (checked by that server's own freshness check, not here)
 FIT_TOOLS = {"list_projects", "get_project", "get_files", "get_preview", "check_svg", "start_project", "check_build_status",
-             "apply_edit", "build_project", "send_feedback", "get_feedback_status"}
+             "apply_edit", "build_project", "send_feedback", "get_feedback_status", "create_project", "generate_box", "add_part",
+             "update_part", "remove_part", "add_joint", "remove_joint", "list_parts", "check_project", "export_project",
+             "delete_project", "get_usage"}
 
 
 def run(*args, stdin=None):
