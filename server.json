@@ -10,7 +10,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/junixlabs/kerfkit/releases/download/v0.1.5/kerfkit-mcp-0.1.5.mcpb",
-      "fileSha256": "1dabc01799a31994b15c8199454cf99f122b022958de447cc33497ccdd6befc2",
+      "fileSha256": "8762e5be41d9ef83aacb9fc1cb93e54b2b002169fda96d712b225af2eaac80f8",
       "transport": { "type": "stdio" }
     }
   ]
