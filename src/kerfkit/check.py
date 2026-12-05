@@ -14,6 +14,7 @@ import shapely
 from shapely.geometry import LineString, LinearRing, Point, Polygon
 from shapely.ops import unary_union
 
+from .kerf import GAUGE_OFFSETS
 from .model import CLOSE_TOL, REAL_UNITS, TINY_SEG, Doc, Sub
 
 JOIN_TOL = 0.02        # mm: loose ends closer than this join into one chain
@@ -724,13 +725,18 @@ def check_slots(parts, params, t, kerf, clearance, tol, job, cfg) -> list:
     if not t:
         return [Check("slot-width", "skip", "No material thickness given: slot widths cannot be judged.")]
     exp_raw = params.get("expected_slot_mm")
-    if exp_raw is None:
-        if job == "kerf-test":
-            exp = sorted({round(t + clearance - k, 3) for k in KERF_STEPS})
-        else:
-            exp = [round(t - kerf + clearance, 3)]
-    else:
+    if exp_raw is not None:
         exp = exp_raw if isinstance(exp_raw, list) else [exp_raw]
+        rule = "params.expected_slot_mm"
+    elif job == "kerf-test" and params.get("kerf_mm") is not None:
+        exp = sorted({round(t - kerf + clearance + offset, 3) for offset in GAUGE_OFFSETS})
+        rule = "sheet − kerf + clearance + gauge offset"
+    elif job == "kerf-test":
+        exp = sorted({round(t + clearance - k, 3) for k in KERF_STEPS})
+        rule = "sheet + clearance − kerf step"
+    else:
+        exp = [round(t - kerf + clearance, 3)]
+        rule = "thickness − kerf + clearance"
     lo, hi = 0.8 * t, 1.2 * t   # a cut-out this close to the sheet thickness is read as a slot
     slots, fingers = [], []
     r1 = t
@@ -788,8 +794,6 @@ def check_slots(parts, params, t, kerf, clearance, tol, job, cfg) -> list:
     out = []
     m = {"expected_mm": exp, "tolerance_mm": tol, "found": len(slots), "skipped_as_kept": len(kept),
          "widths_mm": sorted({s["width_mm"] for s in slots})[:20]}
-    rule = ("sheet + clearance − kerf step" if job == "kerf-test" and exp_raw is None
-            else "thickness − kerf + clearance" if exp_raw is None else "params.expected_slot_mm")
     if not slots:
         st = "fail" if job == "kerf-test" else "warn" if job == "tray" else "pass"
         out.append(Check("slot-width", st, f"No slot-like cut-outs ({lo:.1f}–{hi:.1f} mm wide) found.", metrics=m))
