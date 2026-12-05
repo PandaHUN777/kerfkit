@@ -12,6 +12,33 @@ def test_cli_check_exit_codes(capsys):
     assert "FAIL" in capsys.readouterr().out
 
 
+def test_kerf_test_checks_gauge_at_its_supplied_kerf(tmp_path, capsys):
+    gauge = str(tmp_path / "gauge.svg")
+    assert main(["gauge", "-o", gauge, "--thickness", "2.8", "--kerf", "0.12"]) == 0
+    capsys.readouterr()
+    args = ["check", gauge, "--profile", "kerf-test", "--thickness", "2.8", "--json"]
+
+    assert main([*args, "--kerf", "0.12"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    slot = next(c for c in report["checks"] if c["id"] == "slot-width")
+    assert slot["metrics"]["found"] == 5
+    assert slot["metrics"]["expected_mm"] == [2.58, 2.63, 2.68, 2.73, 2.78]
+
+    assert main([*args, "--kerf", "0.15"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert next(c for c in report["checks"] if c["id"] == "slot-width")["status"] == "fail"
+
+
+def test_kerf_test_without_kerf_keeps_legacy_ladder(tmp_path, capsys):
+    gauge = str(tmp_path / "gauge.svg")
+    assert main(["gauge", "-o", gauge, "--thickness", "3", "--kerf", "0.1"]) == 0
+    capsys.readouterr()
+    assert main(["check", gauge, "--profile", "kerf-test", "--thickness", "3", "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    slot = next(c for c in report["checks"] if c["id"] == "slot-width")
+    assert slot["metrics"]["expected_mm"] == [2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0]
+
+
 def test_cli_fix_and_slot(tmp_path, capsys):
     out = tmp_path / "f.svg"
     assert main(["fix", str(EXAMPLES / "messy-panel.svg"), "-o", str(out)]) == 0
