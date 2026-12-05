@@ -4,7 +4,7 @@
   "version": "0.1.3",
   "description": "Laser cutting file checker and fixer: validate and repair SVG/DXF for laser cutters (open paths, double lines, tiny segments, kerf and slot fit), generate slot gauges and test sheets.",
   "author": { "name": "MocMakes", "url": "https://moc.thejunix.com/?via=github" },
-  "homepage": "https://github.com/junixlabs/kerfkit",
+  "homepage": "https://fit.thejunix.com/kerfkit",
   "repository": "https://github.com/junixlabs/kerfkit",
   "license": "MIT",
   "keywords": ["laser-cutting", "svg", "dxf", "kerf", "lightburn", "glowforge", "xtool", "maker", "mcp"]

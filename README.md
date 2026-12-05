@@ -1,10 +1,13 @@
 # kerfkit
 
+> **Not a developer?** Check your file in the browser with the free [laser SVG checker](https://moc.thejunix.com/laser-svg-checker?via=github): no install, no account. kerfkit runs the same kind of checks in a terminal, a script or an AI assistant.
+
 **Laser cutting file checker and fixer: validate and repair SVG/DXF for laser cutters (open paths, double lines, tiny segments, kerf and slot fit), generate slot gauges and test sheets. CLI, Python, MCP server and Claude plugin.**
 
 [![CI](https://github.com/junixlabs/kerfkit/actions/workflows/ci.yml/badge.svg)](https://github.com/junixlabs/kerfkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Docs](https://img.shields.io/badge/docs-fit.thejunix.com%2Fkerfkit-1d6a4d)](https://fit.thejunix.com/kerfkit)
 [![MCP server](https://img.shields.io/badge/MCP-stdio%20server-6b5bd2)](#use-it-from-claude-or-any-mcp-client)
 
 Catch the problems that waste a sheet *before* you press start: a file that imports 33 % too small, an outline
@@ -17,7 +20,7 @@ safe ones automatically and work out the slot width for your sheet and kerf.
 |---|---|
 | ![a messy panel with an open hole, a double line, a stray node and pixel units](assets/before.png) | ![the same panel fixed: mm units, red hairline cuts, black engrave](assets/after.png) |
 
-Files: [`examples/messy-panel.svg`](examples/messy-panel.svg) → [`examples/messy-panel.fixed.svg`](examples/messy-panel.fixed.svg)
+Docs: **[fit.thejunix.com/kerfkit](https://fit.thejunix.com/kerfkit)** · Files: [`examples/messy-panel.svg`](examples/messy-panel.svg) → [`examples/messy-panel.fixed.svg`](examples/messy-panel.fixed.svg)
 
 ## Install
 

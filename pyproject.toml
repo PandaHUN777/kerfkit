@@ -39,8 +39,9 @@ kerfkit = "kerfkit.cli:main"
 kerfkit-mcp = "kerfkit.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/junixlabs/kerfkit"
-Documentation = "https://junixlabs.github.io/kerfkit/"
+Homepage = "https://fit.thejunix.com/kerfkit"
+Documentation = "https://fit.thejunix.com/kerfkit"
+Source = "https://github.com/junixlabs/kerfkit"
 Issues = "https://github.com/junixlabs/kerfkit/issues"
 Changelog = "https://github.com/junixlabs/kerfkit/blob/main/CHANGELOG.md"
 

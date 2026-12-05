@@ -2,6 +2,12 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
+## Unreleased
+
+- Documentation moved to [fit.thejunix.com/kerfkit](https://fit.thejunix.com/kerfkit); the GitHub Pages site now
+  forwards there. The code, releases and issues stay in this repository.
+- README starts with a pointer to the free browser checker for people who do not use a terminal.
+
 ## 0.1.3 - 2026-12-04
 
 - Plugin: `/kerfkit:check <file>` checks an SVG or DXF before cutting; `/kerfkit:fix <file>` writes a repaired copy

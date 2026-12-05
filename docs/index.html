@@ -3,64 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kerfkit: laser cutting file checker and fixer (SVG/DXF, kerf, slots)</title>
-<meta name="description" content="Laser cutting file checker and fixer: validate and repair SVG/DXF for laser cutters (open paths, double lines, tiny segments, kerf and slot fit), generate slot gauges and test sheets. CLI, Python, MCP server and Claude plugin.">
-<meta property="og:title" content="kerfkit: laser cutting file checker and fixer">
-<meta property="og:description" content="Validate and repair SVG/DXF for laser cutters, work out kerf and slot widths, generate slot gauges and test sheets. Open source (MIT).">
-<meta property="og:image" content="https://junixlabs.github.io/kerfkit/assets/social-preview.png">
-<link rel="canonical" href="https://junixlabs.github.io/kerfkit/">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"kerfkit","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Laser cutting file checker and fixer: validate and repair SVG/DXF for laser cutters (open paths, double lines, tiny segments, kerf and slot fit), generate slot gauges and test sheets.","codeRepository":"https://github.com/junixlabs/kerfkit","author":{"@type":"Organization","name":"MocMakes","url":"https://moc.thejunix.com/"}}
-</script>
+<title>kerfkit docs have moved to fit.thejunix.com/kerfkit</title>
+<link rel="canonical" href="https://fit.thejunix.com/kerfkit">
+<meta http-equiv="refresh" content="0; url=https://fit.thejunix.com/kerfkit">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="The kerfkit documentation now lives at https://fit.thejunix.com/kerfkit. Source code: https://github.com/junixlabs/kerfkit">
 <style>
-:root{--bg:#f6f3ec;--fg:#1f1f1f;--dim:#5b5b5b;--card:#fff;--code:#16181d;--codefg:#dcdfe4;--accent:#c62828}
-@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e6e6;--dim:#a0a4ab;--card:#1f2228;--code:#0e1013;--accent:#f26b6b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:920px;margin:0 auto;padding:32px 16px 64px}h1{font-size:2.6rem;margin:.2em 0}h2{margin-top:2em}
-p.lead{font-size:1.2rem;color:var(--dim)}img{max-width:100%;height:auto;border-radius:8px}
-pre{background:var(--code);color:var(--codefg);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px}
-code{font-family:ui-monospace,Menlo,Consolas,monospace}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}a{color:var(--accent)}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--fg);color:var(--bg);text-decoration:none;margin-right:8px}
-dt{font-weight:600;margin-top:1em}dd{margin:0 0 .5em 0;color:var(--dim)}
+:root{--bg:#f6f3ec;--fg:#1f1f1f;--accent:#1d6a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e6e6;--accent:#6fc19c}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:48px 16px}a{color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
 <h1>kerfkit</h1>
-<p class="lead">Laser cutting file checker and fixer: validate and repair SVG/DXF for laser cutters (open paths, double lines, tiny segments, kerf and slot fit), generate slot gauges and test sheets. CLI, Python, MCP server and Claude plugin.</p>
-<p><a class="btn" href="https://github.com/junixlabs/kerfkit">GitHub</a><a href="https://github.com/junixlabs/kerfkit/releases">Releases</a> · MIT licence</p>
-<img src="assets/demo.gif" alt="kerfkit checking, fixing and re-checking a laser SVG in a terminal" width="1480" height="720">
-
-<h2>Install</h2>
-<pre><code>pip install git+https://github.com/junixlabs/kerfkit
-kerfkit check panel.svg --thickness 3 --kerf 0.15
-kerfkit fix panel.svg -o panel.fixed.svg</code></pre>
-
-<div class="grid">
-<figure><img src="assets/before.png" alt="Before: a panel with an open hole, a double line, a stray node and pixel units" loading="lazy"><figcaption>Before: 4 failures found</figcaption></figure>
-<figure><img src="assets/after.png" alt="After kerfkit fix: millimetre units, red hairline cuts, black engrave" loading="lazy"><figcaption>After <code>kerfkit fix</code>: pass</figcaption></figure>
-</div>
-
-<h2>Use it from Claude</h2>
-<pre><code>/plugin marketplace add junixlabs/kerfkit
-/plugin install kerfkit@junixlabs</code></pre>
-<p>Or add the MCP server to any client: <code>uvx --with ezdxf --from git+https://github.com/junixlabs/kerfkit kerfkit-mcp</code></p>
-
-<h2>FAQ</h2>
-<dl>
-<dt>How do I check an SVG before laser cutting?</dt>
-<dd><code>kerfkit check file.svg</code> reports units, layers, open paths, double lines, stray nodes, thin bridges, small holes and bed fit, each with its location in mm.</dd>
-<dt>How do I find my laser's kerf?</dt>
-<dd>Cut <code>kerfkit testsheet -o test.svg --thickness 3</code>, measure the 20 mm square hole and the square that drops out, then <code>kerfkit kerf square HOLE SQUARE</code>.</dd>
-<dt>Why are my slots too loose?</dt>
-<dd>The slot was drawn at the nominal thickness and the beam widened it by the kerf, or the sheet is thinner than its label. Draw slots at measured thickness − kerf + clearance: <code>kerfkit slot --thickness 2.9 --kerf 0.15</code>.</dd>
-<dt>Why does my SVG import at the wrong size?</dt>
-<dd>Its size is in pixels or missing, and apps disagree on 72 vs 96 pixels per inch. <code>kerfkit fix</code> writes real millimetres.</dd>
-</dl>
-
-<h2>Made by MocMakes</h2>
-<p>kerfkit is the open-source core of the checks behind <a href="https://moc.thejunix.com/?via=github">MocMakes</a>. Free browser tools on the same logic: <a href="https://fit.thejunix.com/?via=github">MocMakes Fit</a> (slot fit, box generator, jig board generator). Checked files to cut: <a href="https://moc.thejunix.com/free-laser-files?via=github">free laser files</a>.</p>
+<p>The documentation has moved to <a href="https://fit.thejunix.com/kerfkit">fit.thejunix.com/kerfkit</a>. You are being sent there now.</p>
+<p>Code, releases and issues: <a href="https://github.com/junixlabs/kerfkit">github.com/junixlabs/kerfkit</a>.</p>
+<p>Not a developer? Check your file in the browser with the free <a href="https://moc.thejunix.com/laser-svg-checker?via=github">laser SVG checker</a>.</p>
 </main>
 </body>
 </html>
