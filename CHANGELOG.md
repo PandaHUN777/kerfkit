@@ -2,7 +2,7 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
-## Unreleased
+## 0.1.4 - 2026-12-05
 
 - New skill `fit-design`: design laser-cut parts yourself with the MocMakes Fit toolkit tools (`create_project`,
   `generate_box`, `add_part`, `add_joint`, `check_project`, `export_project`), with tested recipes (box, divider,
