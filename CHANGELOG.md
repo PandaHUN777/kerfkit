@@ -2,6 +2,13 @@
 
 All notable changes to kerfkit. Versions follow [SemVer](https://semver.org/).
 
+## 0.1.5 - 2026-12-06
+
+- `check --profile kerf-test --kerf K` now checks a slot gauge made by `kerfkit gauge` against the gauge's own five
+  offsets around `thickness - K + clearance`, so a gauge drawn at a kerf that is not a multiple of 0.05 mm no longer
+  fails its own check. Without `--kerf` the old ladder is unchanged; an explicit expected slot still wins. Fixes #10,
+  thanks to @PandaHUN777 (#12).
+
 ## 0.1.4 - 2026-12-05
 
 - New skill `fit-design`: design laser-cut parts yourself with the MocMakes Fit toolkit tools (`create_project`,
