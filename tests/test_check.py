@@ -50,6 +50,32 @@ def test_thin_bridge_fails(write):
     assert status(rep, "min-feature") == "fail"
 
 
+def test_min_feature_reports_failing_strip_not_passing_neck(write):
+    # A thin tab on a solid piece is lost by opening but does not disconnect the piece.
+    p = write("thin-tab.svg", svg(f'<path {CUT} d="M10,10 H40 V20 H48 V20.75 H40 V40 H10 Z"/>'))
+    check = next(c for c in check_file(p)["checks"] if c["id"] == "min-feature")
+    assert check["status"] == "fail"
+    assert check["metrics"]["narrowest_neck_mm"] > check["metrics"]["limit_mm"]
+    assert [(item["kind"], item["width_mm"]) for item in check["items"]] == [("thin", 0.75)]
+    assert "1 strip narrower than 1.2 mm (narrowest strip 0.75 mm)" in check["message"]
+    assert "neck" not in check["message"]
+
+
+def test_min_feature_omits_width_when_strip_measurement_fails(write, monkeypatch):
+    import shapely
+
+    def unavailable(*args, **kwargs):
+        raise ValueError("could not measure the strip")
+
+    monkeypatch.setattr(shapely, "maximum_inscribed_circle", unavailable)
+    p = write("thin-tab.svg", svg(f'<path {CUT} d="M10,10 H40 V20 H48 V20.75 H40 V40 H10 Z"/>'))
+    check = next(c for c in check_file(p)["checks"] if c["id"] == "min-feature")
+    assert check["status"] == "fail"
+    assert check["items"][0]["width_mm"] is None
+    assert "1 strip narrower than 1.2 mm" in check["message"]
+    assert "narrowest" not in check["message"]
+
+
 def test_slot_width_against_kerf(write):
     p = write("slots.svg", svg(f'<path {CUT} d="M0,0 H100 V60 H0 Z"/><path {CUT} d="M20,10 H23 V40 H20 Z"/>'))
     assert status(check_file(p, thickness_mm=3.0, kerf_mm=0.15), "slot-width") == "fail"

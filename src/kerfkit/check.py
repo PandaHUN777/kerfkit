@@ -651,8 +651,21 @@ def check_bridges(parts, min_bridge) -> Check:
                               "length_mm": r3(l_), "area_mm2": r3(loss.area)})
     m = {"narrowest_neck_mm": r3(narrow), "limit_mm": min_bridge, "sharp_corner_tips": tips}
     if items:
-        return Check("min-feature", "fail", f"{len(items)} neck(s) or strip(s) narrower than {min_bridge} mm"
-                     + (f" (narrowest neck {narrow:.2f} mm)" if narrow is not None else "") + ": they burn through or snap.", items, m)
+        counts = []
+        for kind, label in (("neck", "neck"), ("thin", "strip")):
+            count = sum(item["kind"] == kind for item in items)
+            if count:
+                counts.append(f"{count} {label}" + ("s" if count != 1 else ""))
+        measured = [item for item in items if item["width_mm"] is not None]
+        detail = ""
+        if measured:
+            smallest = min(measured, key=lambda item: item["width_mm"])
+            label = "neck" if smallest["kind"] == "neck" else "strip"
+            qualifier = "measured " if len(measured) != len(items) else ""
+            detail = f" (narrowest {qualifier}{label} {smallest['width_mm']:g} mm)"
+        return Check("min-feature", "fail",
+                     f"{' and '.join(counts)} narrower than {min_bridge} mm{detail}: thin features can burn through or snap.",
+                     items, m)
     return Check("min-feature", "pass", f"Every feature and bridge is at least {min_bridge} mm"
                  + (f" (narrowest neck {narrow:.2f} mm)." if narrow is not None and narrow < 12 else "."), metrics=m)
 
